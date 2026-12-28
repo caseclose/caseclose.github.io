@@ -6,10 +6,10 @@
   <title>Feng WANG (王峰) · @caseclose — Multimodal Agents, Memory &amp; Generation</title>
   <meta name="description" content="Feng Wang (@caseclose / 王峰) — Peking University CS M.S. &amp; Tencent WeChat (WXG) multimodal agent researcher and open-source builder working on episodic visual memory, GUI agents, VLMs, and code-driven generation.">
   <meta name="author" content="Feng Wang (@caseclose)">
-  <meta name="theme-color" content="#f8faf8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a1217" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://caseclose.github.io/">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261228d">
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
@@ -86,13 +86,13 @@
   <!-- Non-blocking Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   </noscript>
 
-  <link rel="stylesheet" href="./styles.css?v=20261228c">
+  <link rel="stylesheet" href="./styles.css?v=20261228d">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -100,7 +100,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Feng WANG (@caseclose)">
-        <img class="brand-avatar" src="./assets/avatar.jpg" alt="Feng Wang" width="30" height="30">
+        <img class="brand-mark" src="./assets/favicon.svg?v=20261228d" alt="" width="26" height="26">
         <span class="brand-text">
           <span class="brand-name">Feng WANG</span>
           <span class="brand-handle">@caseclose</span>
@@ -163,13 +163,17 @@
               </div>
             </div>
 
-            <h1 class="hero-title">
-              <span id="heroName">Feng WANG</span>
-              <span class="hero-name-zh" id="heroNameZh">王峰</span>
-              <span class="hero-handle">@caseclose</span>
-            </h1>
-
-            <p class="hero-tagline" id="heroTagline">Multimodal Agents · Episodic Visual Memory · Code-Driven Generation</p>
+            <div class="hero-identity">
+              <img class="hero-avatar-mini" src="./assets/avatar.jpg" alt="Feng WANG (王峰)" width="54" height="54">
+              <div class="hero-identity-text">
+                <h1 class="hero-title">
+                  <span id="heroName">Feng WANG</span>
+                  <span class="hero-name-zh" id="heroNameZh">王峰</span>
+                  <span class="hero-handle">@caseclose</span>
+                </h1>
+                <p class="hero-tagline" id="heroTagline">Multimodal Agents · Episodic Visual Memory · Code-Driven Generation</p>
+              </div>
+            </div>
 
             <div class="hero-bio" id="heroBio">
               <p>I am an M.S. student in Computer Science at <strong>Peking University</strong> (B.S., <strong>HIT Honors School</strong>, Rank 2/82) and a Research Intern at <strong>Tencent WeChat (WXG)</strong>; previously interned at <strong>Baidu VIS</strong>.</p>
@@ -186,14 +190,17 @@
 
           <aside class="hero-profile" aria-label="Personal profile dossier">
             <div class="profile-card">
-              <div class="profile-top">
-                <div class="profile-avatar-frame">
-                  <img class="profile-avatar" src="./assets/avatar.jpg" alt="Feng WANG (王峰)" width="460" height="460">
-                </div>
+              <div class="profile-head">
+                <span class="profile-head-kicker" data-i18n="dossierKicker">At a Glance</span>
+                <span class="profile-head-tag" data-i18n="dossierTag">PKU '27 · WXG</span>
               </div>
 
               <div class="profile-affils" id="heroAffiliations"></div>
               <div class="profile-stats" id="heroMetrics"></div>
+              <div class="profile-foot">
+                <span class="profile-foot-label" data-i18n="dossierOpenLabel">Open to</span>
+                <p class="profile-foot-text" data-i18n="dossierOpenText">Research collaborations on long-horizon multimodal agents, episodic memory, and open-source harnesses.</p>
+              </div>
             </div>
           </aside>
         </div>
@@ -335,7 +342,7 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <div class="footer-copy">© 2026 Feng WANG (@caseclose)</div>
-        <p class="footer-note" data-i18n="footerNote">Mineral Jade Editorial · Built with care in Beijing &amp; Shenzhen</p>
+        <p class="footer-note" data-i18n="footerNote">Crafted for caseclose.github.io · Press T for theme · L for language</p>
       </div>
       <div class="footer-right">
         <div class="footer-links" id="footerLinks"></div>
@@ -346,7 +353,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./data.js?v=20261228c"></script>
-  <script src="./app.js?v=20261228c"></script>
+  <script src="./data.js?v=20261228d"></script>
+  <script src="./app.js?v=20261228d"></script>
 </body>
 </html>
