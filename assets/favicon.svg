@@ -1,20 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="fw-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+    <linearGradient id="peak-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#172554"/>
-      <stop offset="55%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
     </linearGradient>
-    <linearGradient id="fw-stroke" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+    <linearGradient id="peak-rim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="peak-main" x1="27" y1="16" x2="27" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="peak-sub" x1="44" y1="24" x2="44" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#fw-bg)" stroke="url(#fw-stroke)" stroke-width="1.5"/>
-  <!-- Crisp geometric F -->
-  <path d="M13.5 19.5H27.5M13.5 19.5V44.5M13.5 31.5H24.5" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Crisp geometric W -->
-  <path d="M30.5 19.5L35 44.5L41 27L47 44.5L51.5 19.5" fill="none" stroke="#f8fafc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Quiet cobalt editorial accent dot -->
-  <circle cx="52.5" cy="44" r="3" fill="#60a5fa"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#peak-bg)" stroke="url(#peak-rim)" stroke-width="1.5"/>
+  <!-- Secondary ridge (cobalt) -->
+  <path d="M31 46 L43.5 25.5 C44.2 24.4 45.8 24.4 46.5 25.5 L55.5 46 Z" fill="url(#peak-sub)"/>
+  <!-- Primary mountain peak (representing 峰 / Feng) -->
+  <path d="M9.5 46 L25.6 18.6 C26.3 17.4 28.0 17.4 28.7 18.6 L44.5 46 Z" fill="url(#peak-main)"/>
+  <!-- Subtle architectural right-slope shadow facet -->
+  <path d="M27.15 17.7 L34.8 46 L44.5 46 L28.7 18.6 C28.35 18.0 27.75 17.7 27.15 17.7 Z" fill="#1e3a8a" fill-opacity="0.22"/>
+  <!-- Minimal star dot -->
+  <circle cx="46.5" cy="17" r="2.5" fill="#93c5fd"/>
 </svg>
