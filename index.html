@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Feng WANG (王峰) · @caseclose — Multimodal Agents, Memory &amp; Generation</title>
-  <meta name="description" content="Feng Wang (@caseclose / 王峰) — Peking University CS M.S. &amp; Tencent WeChat Vision (WXG) multimodal agent researcher and open-source builder working on cognitive memory harnesses, GUI agents, VLMs, and image generation.">
+  <meta name="description" content="Feng Wang (@caseclose / 王峰) — Peking University CS M.S. &amp; Tencent WeChat (WXG) multimodal agent researcher and open-source builder working on episodic visual memory, GUI agents, VLMs, and code-driven generation.">
   <meta name="author" content="Feng Wang (@caseclose)">
-  <meta name="theme-color" content="#f5f9f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b141a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8faf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1217" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://caseclose.github.io/">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 
@@ -16,14 +16,14 @@
   <meta property="og:url" content="https://caseclose.github.io/">
   <meta property="og:site_name" content="Feng WANG (@caseclose)">
   <meta property="og:title" content="Feng WANG (王峰) · @caseclose">
-  <meta property="og:description" content="Peking University CS M.S. &amp; Tencent WeChat Vision (WXG) — Multimodal Agents, Cognitive Memory, Generation, and Open Source.">
+  <meta property="og:description" content="Peking University CS M.S. &amp; Tencent WeChat (WXG) — Multimodal Agents, Episodic Visual Memory, GUI Grounding, and Open Source.">
   <meta property="og:image" content="https://caseclose.github.io/assets/avatar.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@MikeWan97935983">
   <meta name="twitter:title" content="Feng WANG (王峰) · @caseclose">
-  <meta name="twitter:description" content="Peking University CS M.S. &amp; Tencent WeChat Vision (WXG) — Multimodal Agents, Cognitive Memory, Generation, and Open Source.">
+  <meta name="twitter:description" content="Peking University CS M.S. &amp; Tencent WeChat (WXG) — Multimodal Agents, Episodic Visual Memory, GUI Grounding, and Open Source.">
   <meta name="twitter:image" content="https://caseclose.github.io/assets/avatar.jpg">
 
   <!-- Structured Data -->
@@ -39,7 +39,7 @@
     "email": "mailto:fengw2002@gmail.com",
     "worksFor": {
       "@type": "Organization",
-      "name": "WeChat Vision, Tencent (WXG)"
+      "name": "WeChat Technical Architecture, Tencent (WXG)"
     },
     "alumniOf": [
       {
@@ -53,11 +53,11 @@
     ],
     "knowsAbout": [
       "Multimodal Agents",
-      "Cognitive Memory",
+      "Episodic Visual Memory",
       "GUI Agents",
       "Computer Use Agents",
       "Vision-Language Models",
-      "Image Generation and Editing",
+      "Code-Driven Image Generation",
       "Agent Harnesses"
     ],
     "sameAs": [
@@ -92,7 +92,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   </noscript>
 
-  <link rel="stylesheet" href="./styles.css?v=20261225">
+  <link rel="stylesheet" href="./styles.css?v=20261228">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -100,7 +100,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Feng WANG (@caseclose)">
-        <img class="brand-avatar" src="./assets/avatar.jpg" alt="Feng Wang" width="32" height="32">
+        <img class="brand-avatar" src="./assets/avatar.jpg" alt="Feng Wang" width="30" height="30">
         <span class="brand-text">
           <span class="brand-name">Feng WANG</span>
           <span class="brand-handle">@caseclose</span>
@@ -108,11 +108,11 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#news" data-i18n="navNews">News</a>
         <a href="#research" data-i18n="navResearch">Research</a>
+        <a href="#experience" data-i18n="navExperience">Experience</a>
         <a href="#opensource" data-i18n="navOss">Open Source</a>
         <a href="#projects" data-i18n="navProjects">Projects</a>
-        <a href="#toolkit" data-i18n="navToolkit">Toolkit</a>
         <a href="#activity" data-i18n="navActivity">Activity</a>
       </nav>
 
@@ -144,154 +144,79 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero: High-Density Personal Introduction & Portrait Dossier -->
     <section class="hero" id="top">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="heroStatus">WeChat Vision (WXG) · Peking University CS M.S.</span>
+            <div class="hero-top-meta">
+              <div class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="heroStatus">M.S. @ Peking University · Research Intern @ Tencent WeChat (WXG)</span>
+              </div>
+              <div class="location-pill">
+                <svg class="location-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span id="heroLocation">Beijing &amp; Shenzhen</span>
+              </div>
             </div>
 
             <h1 class="hero-title">
               <span id="heroName">Feng WANG</span>
               <span class="hero-name-zh" id="heroNameZh">王峰</span>
+              <span class="hero-handle">@caseclose</span>
             </h1>
 
-            <p class="hero-tagline" id="heroTagline">Multimodal Agents · Cognitive Memory · Generation</p>
+            <p class="hero-tagline" id="heroTagline">Multimodal Agents · Episodic Visual Memory · Code-Driven Generation</p>
 
-            <p class="hero-bio" id="heroBio">
-              Researcher and open-source builder at Peking University &amp; Tencent WeChat Vision (WXG), designing cognitive-structured multimodal agent harnesses, episodic visual memory, desktop GUI agents, and developer tools.
-            </p>
+            <div class="hero-bio" id="heroBio">
+              <p>I am an M.S. student in Computer Science at <strong>Peking University</strong> (B.S., <strong>HIT Honors School</strong>, Rank 2/82) and a Research Intern at <strong>Tencent WeChat (WXG)</strong>; previously interned at <strong>Baidu VIS</strong>.</p>
+              <p>My research builds long-horizon multimodal agents, episodic visual memory, GUI grounding, and code-driven generation, alongside active open-source engineering for agent harnesses.</p>
+            </div>
+
+            <div class="hero-interests">
+              <span class="interests-label" data-i18n="lblInterests">Interests</span>
+              <div class="interests-list" id="heroInterests"></div>
+            </div>
 
             <div class="hero-actions" id="heroActions"></div>
-            <div class="hero-socials" id="heroSocials"></div>
           </div>
 
-          <div class="hero-visual">
-            <div class="cog-card">
-              <div class="cog-head">
-                <span class="cog-head-title">
-                  <span class="cog-head-accent" aria-hidden="true"></span>
-                  COGNITIVE AGENT LOOP
-                </span>
-                <span class="cog-head-badge">v2026</span>
+          <aside class="hero-profile" aria-label="Personal profile dossier">
+            <div class="profile-card">
+              <div class="profile-top">
+                <div class="profile-avatar-frame">
+                  <img class="profile-avatar" src="./assets/avatar.jpg" alt="Feng WANG (王峰)" width="104" height="104">
+                </div>
+                <div class="profile-id">
+                  <div class="profile-role" id="profileCardRole">M.S. in CS · Peking University</div>
+                  <div class="profile-meta" id="profileCardMeta">Research Intern · Tencent WeChat (WXG)</div>
+                  <div class="profile-badges" id="profileCardBadges"></div>
+                </div>
               </div>
 
-              <div class="cog-stage">
-                <svg class="cog-svg" id="cogSvg" viewBox="0 0 460 280" role="img" aria-label="Cognitive Agent Loop: Perceive, Remember, Act">
-                  <defs>
-                    <filter id="cogGlow" x="-40%" y="-40%" width="180%" height="180%">
-                      <feGaussianBlur stdDeviation="2.4" result="blur"/>
-                      <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                      </feMerge>
-                    </filter>
-                  </defs>
-
-                  <!-- Architectural diagonal hairlines echoing profile-hero SVG -->
-                  <g class="cog-arch-lines" aria-hidden="true">
-                    <path d="M168 0 L84 280 M284 0 L200 280 M400 0 L316 280"/>
-                  </g>
-
-                  <!-- Concentric orbital rings around center (252, 140) -->
-                  <g class="cog-rings" aria-hidden="true">
-                    <circle class="cog-ring-outer" cx="252" cy="140" r="86"/>
-                    <circle class="cog-ring-inner cog-orbit" cx="252" cy="140" r="60"/>
-                    <!-- Cardinal precision ticks on outer ring -->
-                    <path class="cog-ticks" d="M252 50 V58 M252 222 V230 M162 140 H170 M334 140 H342"/>
-                  </g>
-
-                  <!-- Subtle closed-loop feedback arc -->
-                  <path class="cog-feedback" d="M392 164 C392 246 196 254 84 220" aria-hidden="true"/>
-
-                  <!-- Signal flow paths -->
-                  <g class="cog-paths" aria-hidden="true">
-                    <path id="cogPathPerceive" class="cog-path" d="M146 84 C186 84 198 122 222 132"/>
-                    <path id="cogPathRemember" class="cog-path" d="M146 196 C186 196 198 158 222 148"/>
-                    <path id="cogPathAct" class="cog-path" d="M284 140 L346 140"/>
-                  </g>
-
-                  <!-- Animated glowing signal pulses -->
-                  <g class="cog-pulses" aria-hidden="true">
-                    <circle class="cog-pulse" r="3.2" filter="url(#cogGlow)">
-                      <animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
-                        <mpath href="#cogPathPerceive"/>
-                      </animateMotion>
-                    </circle>
-                    <circle class="cog-pulse" r="3.2" filter="url(#cogGlow)">
-                      <animateMotion dur="3.1s" begin="0.65s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
-                        <mpath href="#cogPathRemember"/>
-                      </animateMotion>
-                    </circle>
-                    <circle class="cog-pulse" r="3.2" filter="url(#cogGlow)">
-                      <animateMotion dur="2.2s" begin="1.15s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
-                        <mpath href="#cogPathAct"/>
-                      </animateMotion>
-                    </circle>
-                  </g>
-
-                  <!-- Interactive Nodes -->
-                  <g class="cog-node" data-node="perceive" tabindex="0" role="button" aria-label="Perceive node">
-                    <rect class="cog-box" x="22" y="60" width="124" height="48" rx="10"/>
-                    <circle class="cog-port" cx="146" cy="84" r="3"/>
-                    <text class="cog-label" x="84" y="88" text-anchor="middle">PERCEIVE</text>
-                  </g>
-
-                  <g class="cog-node active" data-node="remember" tabindex="0" role="button" aria-label="Remember node">
-                    <rect class="cog-box" x="22" y="172" width="124" height="48" rx="10"/>
-                    <circle class="cog-port" cx="146" cy="196" r="3"/>
-                    <text class="cog-label" x="84" y="200" text-anchor="middle">REMEMBER</text>
-                  </g>
-
-                  <g class="cog-node" data-node="core" tabindex="0" role="button" aria-label="Core agent node">
-                    <circle class="cog-core-ring" cx="252" cy="140" r="32"/>
-                    <circle class="cog-core-dot" cx="252" cy="130" r="5"/>
-                    <text class="cog-label cog-core-label" x="252" y="153" text-anchor="middle">CORE</text>
-                  </g>
-
-                  <g class="cog-node" data-node="act" tabindex="0" role="button" aria-label="Act node">
-                    <rect class="cog-box" x="346" y="116" width="92" height="48" rx="10"/>
-                    <circle class="cog-port" cx="346" cy="140" r="3"/>
-                    <text class="cog-label" x="392" y="144" text-anchor="middle">ACT</text>
-                  </g>
-                </svg>
-              </div>
-
-              <div class="cog-detail" id="cogDetail"></div>
-              <div class="cog-hint" data-i18n="cogHint">Click or press Enter on any node to inspect the architecture</div>
+              <div class="profile-affils" id="heroAffiliations"></div>
+              <div class="profile-stats" id="heroMetrics"></div>
             </div>
-          </div>
+          </aside>
         </div>
-
-        <div class="hero-metrics" id="heroMetrics"></div>
       </div>
     </section>
 
-    <!-- About: Experience, Education & Honors -->
-    <section class="section" id="about">
+    <!-- Immediate News Band (peeks above the fold on 1440x800) -->
+    <section class="section-news" id="news">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="kickerAbout">01 / EXPERIENCE &amp; EDUCATION</span>
-          <h2 data-i18n="titleAbout">Research &amp; Academic Path</h2>
-          <p data-i18n="subAbout">Bridging multimodal foundation models, memory-centric agents, and real-world deployment.</p>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-col">
-            <h3 class="col-label" data-i18n="lblExperience">Experience</h3>
-            <div class="timeline" id="experienceTimeline"></div>
+        <div class="news-panel">
+          <div class="news-head">
+            <div class="news-title-group">
+              <span class="news-kicker" data-i18n="kickerNews">RECENT UPDATES</span>
+              <h2 class="news-heading" data-i18n="titleNews">News &amp; Milestones</h2>
+            </div>
+            <button class="btn-ghost btn-sm" id="newsToggleBtn" type="button" aria-expanded="false">Show all</button>
           </div>
-
-          <div class="about-col">
-            <h3 class="col-label" data-i18n="lblEducation">Education</h3>
-            <div class="edu-list" id="educationList"></div>
-
-            <h3 class="col-label col-label-spaced" data-i18n="lblHonors">Honors &amp; Awards</h3>
-            <div class="honors-list" id="honorsList"></div>
-          </div>
+          <ul class="news-list" id="newsList"></ul>
         </div>
       </div>
     </section>
@@ -300,17 +225,46 @@
     <section class="section section-tinted" id="research">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="kickerResearch">02 / PUBLICATIONS &amp; RESEARCH</span>
-          <h2 data-i18n="titleResearch">Selected Papers</h2>
-          <p data-i18n="subResearch">Focusing on long-horizon visual memory, GUI grounding, cross-modal alignment, and generative augmentation.</p>
+          <span class="section-kicker" data-i18n="kickerResearch">01 / PUBLICATIONS &amp; RESEARCH</span>
+          <h2 data-i18n="titleResearch">Research Agenda &amp; Selected Papers</h2>
+          <p data-i18n="subResearch">Focusing on episodic visual memory, GUI grounding, cross-modal alignment, and generative synthesis.</p>
         </div>
 
+        <div class="themes-strip" id="researchThemes"></div>
         <div class="pub-grid" id="publicationsGrid"></div>
       </div>
     </section>
 
+    <!-- Experience, Education & Honors -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="kickerExperience">02 / EXPERIENCE &amp; EDUCATION</span>
+          <h2 data-i18n="titleExperience">Research &amp; Academic Path</h2>
+          <p data-i18n="subExperience">Bridging multimodal foundation models, memory-centric agents, and real-world deployment.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-col">
+            <h3 class="col-label" data-i18n="lblExperience">Experience</h3>
+            <div class="timeline" id="experienceTimeline"></div>
+          </div>
+
+          <div class="about-col about-col-side">
+            <h3 class="col-label" data-i18n="lblEducation">Education</h3>
+            <div class="edu-list" id="educationList"></div>
+
+            <h3 class="col-label col-label-spaced" data-i18n="lblHonors">Honors &amp; Awards</h3>
+            <div class="honors-list" id="honorsList"></div>
+
+            <div class="leadership-card" id="leadershipCard"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Open Source -->
-    <section class="section" id="opensource">
+    <section class="section section-tinted" id="opensource">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker" data-i18n="kickerOss">03 / OPEN-SOURCE CONTRIBUTIONS</span>
@@ -323,7 +277,7 @@
     </section>
 
     <!-- Projects & Agent Skills -->
-    <section class="section section-tinted" id="projects">
+    <section class="section" id="projects">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker" data-i18n="kickerProjects">04 / FEATURED CREATIONS</span>
@@ -337,29 +291,20 @@
       </div>
     </section>
 
-    <!-- Tech & Tools -->
-    <section class="section" id="toolkit">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="kickerToolkit">05 / TECH &amp; AI HARNESS</span>
-          <h2 data-i18n="titleToolkit">Stack &amp; Everyday Harness</h2>
-          <p data-i18n="subToolkit">Training &amp; inference infrastructure, interface engineering, and daily AI coding harnesses.</p>
-        </div>
-
-        <div class="toolkit-groups" id="toolkitGroups"></div>
-        <div class="pillars-grid" id="techPillars"></div>
-      </div>
-    </section>
-
-    <!-- GitHub Activity -->
+    <!-- Toolkit & GitHub Activity -->
     <section class="section section-tinted" id="activity">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="kickerActivity">06 / GITHUB ACTIVITY</span>
-          <h2 data-i18n="titleActivity">53-Week Contribution Pulse</h2>
-          <p data-i18n="subActivity">Real contribution calendar snapshot across 54 public repositories and upstream projects.</p>
+          <span class="section-kicker" data-i18n="kickerActivity">05 / TOOLKIT &amp; GITHUB ACTIVITY</span>
+          <h2 data-i18n="titleActivity">Stack, Harness &amp; 53-Week Pulse</h2>
+          <p data-i18n="subActivity">Training &amp; inference infrastructure, daily AI coding harnesses, and real GitHub contribution activity.</p>
         </div>
 
+        <h3 class="col-label" data-i18n="lblToolkit">Stack &amp; Everyday Harness</h3>
+        <div class="toolkit-groups" id="toolkitGroups"></div>
+        <div class="pillars-grid" id="techPillars"></div>
+
+        <h3 class="col-label col-label-spaced" data-i18n="lblHeatmap">53-Week Contribution Pulse</h3>
         <div class="activity-shell">
           <div class="activity-stats" id="activityStats"></div>
 
@@ -395,7 +340,7 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <div class="footer-copy">© 2026 Feng WANG (@caseclose)</div>
-        <p class="footer-note" data-i18n="footerNote">Architectural Mineral Jade · Built with care in Beijing &amp; Shenzhen</p>
+        <p class="footer-note" data-i18n="footerNote">Mineral Jade Editorial · Built with care in Beijing &amp; Shenzhen</p>
       </div>
       <div class="footer-right">
         <div class="footer-links" id="footerLinks"></div>
@@ -406,7 +351,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./data.js?v=20261225"></script>
-  <script src="./app.js?v=20261225"></script>
+  <script src="./data.js?v=20261228"></script>
+  <script src="./app.js?v=20261228"></script>
 </body>
 </html>

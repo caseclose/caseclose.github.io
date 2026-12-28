@@ -3,8 +3,9 @@
 
   const LANG_STORAGE_KEY = 'caseclose-lang';
   const THEME_STORAGE_KEY = 'caseclose-theme';
-  const STAR_CACHE_KEY = 'caseclose-live-stars-v1';
+  const STAR_CACHE_KEY = 'caseclose-live-stars-v2';
   const STAR_CACHE_TTL_MS = 10 * 60 * 1000;
+  const NEWS_COLLAPSED_COUNT = 4;
 
   const LIVE_REPOS = [
     'caseclose/cma-harness',
@@ -16,11 +17,10 @@
   ];
 
   const SECTION_I18N_MAP = [
-    { id: 'about', kicker: 'kickerAbout', title: 'titleAbout', sub: 'subAbout' },
     { id: 'research', kicker: 'kickerResearch', title: 'titleResearch', sub: 'subResearch' },
+    { id: 'experience', kicker: 'kickerExperience', title: 'titleExperience', sub: 'subExperience' },
     { id: 'opensource', kicker: 'kickerOss', title: 'titleOss', sub: 'subOss' },
     { id: 'projects', kicker: 'kickerProjects', title: 'titleProjects', sub: 'subProjects' },
-    { id: 'toolkit', kicker: 'kickerToolkit', title: 'titleToolkit', sub: 'subToolkit' },
     { id: 'activity', kicker: 'kickerActivity', title: 'titleActivity', sub: 'subActivity' },
   ];
 
@@ -56,7 +56,7 @@
   const state = {
     lang: 'zh',
     theme: 'light',
-    activeCogNode: 'remember',
+    newsExpanded: false,
     projectFilter: 'all',
     openPrDrawers: new Set(),
     liveStars: Object.create(null),
@@ -124,6 +124,42 @@
       if (val.zh !== undefined && val.zh !== null) return String(val.zh);
     }
     return '';
+  }
+
+  function renderSegments(segments) {
+    if (segments === null || segments === undefined) return '';
+    if (typeof segments === 'string' || typeof segments === 'number') {
+      return esc(segments);
+    }
+    let list = segments;
+    if (!Array.isArray(list) && typeof list === 'object') {
+      list = list[state.lang] || list.en || list.zh;
+      if (typeof list === 'string' || typeof list === 'number') return esc(list);
+    }
+    if (!Array.isArray(list)) return '';
+
+    return list
+      .map((seg) => {
+        if (seg === null || seg === undefined) return '';
+        if (typeof seg === 'string' || typeof seg === 'number') return esc(seg);
+        if (typeof seg !== 'object') return '';
+        if (seg.a !== undefined && seg.a !== null) {
+          const href = typeof seg.href === 'string' ? seg.href : '#';
+          const ext = isExternalUrl(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+          const text = typeof seg.a === 'object' ? pick(seg.a, state.lang) : seg.a;
+          return `<a href="${safeUrl(href)}"${ext}>${esc(text)}</a>`;
+        }
+        if (seg.b !== undefined && seg.b !== null) {
+          const text = typeof seg.b === 'object' ? pick(seg.b, state.lang) : seg.b;
+          return `<strong>${esc(text)}</strong>`;
+        }
+        if (seg.t !== undefined && seg.t !== null) {
+          const text = typeof seg.t === 'object' ? pick(seg.t, state.lang) : seg.t;
+          return esc(text);
+        }
+        return '';
+      })
+      .join('');
   }
 
   function t(key, fallback) {
@@ -296,7 +332,7 @@
       if (val) el.setAttribute('aria-label', val);
     });
 
-    // Hydrate section kickers, headings, and descriptions across all 6 sections
+    // Hydrate section kickers, headings, and descriptions across all 5 main sections below #news
     SECTION_I18N_MAP.forEach(({ id, kicker, title: titleKey, sub }) => {
       const section = $(id);
       if (!section) return;
@@ -388,7 +424,7 @@
     }
   }
 
-  /* ==================== Render: Hero ==================== */
+  /* ==================== Render: Hero & Portrait Dossier ==================== */
 
   function renderHero() {
     const data = getData();
@@ -414,6 +450,11 @@
       }
     }
 
+    const locationEl = $('heroLocation');
+    if (locationEl && profile.location) {
+      locationEl.textContent = pick(profile.location, state.lang);
+    }
+
     const nameEl = $('heroName');
     if (nameEl) nameEl.textContent = profile.nameEn || 'Feng WANG';
 
@@ -425,165 +466,251 @@
 
     const bioEl = $('heroBio');
     if (bioEl) {
-      bioEl.innerHTML = esc(pick(profile.bio, state.lang)).replace(/\n/g, '<br>');
+      if (Array.isArray(profile.bioParagraphs) && profile.bioParagraphs.length > 0) {
+        bioEl.innerHTML = profile.bioParagraphs
+          .map((p) => {
+            if (!p) return '';
+            const segs =
+              Array.isArray(p) || typeof p === 'string'
+                ? p
+                : p[state.lang] || p.en || p.zh;
+            const html = renderSegments(segs);
+            return html ? `<p>${html}</p>` : '';
+          })
+          .join('');
+      } else if (profile.bio) {
+        const text = esc(pick(profile.bio, state.lang)).replace(/\n/g, '<br>');
+        bioEl.innerHTML = bioEl.tagName === 'P' ? text : `<p>${text}</p>`;
+      }
+    }
+
+    const interestsEl = $('heroInterests');
+    if (interestsEl && Array.isArray(profile.researchInterests)) {
+      interestsEl.innerHTML = profile.researchInterests
+        .map((item) => {
+          const href = item && item.href ? item.href : '#research';
+          const ext = isExternalUrl(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+          const label = typeof item === 'string' ? item : pick(item.label, state.lang);
+          return `<a class="interest-chip" href="${safeUrl(href)}"${ext}>${esc(label)}</a>`;
+        })
+        .join('');
     }
 
     const links = profile.links || {};
     const pkuEmail = stripMailto(links.pkuMail);
     const gmailEmail = stripMailto(links.gmail);
+    const cvUrl = state.lang === 'zh' ? links.cvZh || links.cvEn : links.cvEn || links.cvZh;
 
     const actionsEl = $('heroActions');
     if (actionsEl) {
-      const btns = [];
+      const items = [];
       if (links.github) {
-        btns.push(
-          `<a class="btn btn-primary" href="${safeUrl(links.github)}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>${esc(t('ctaGithub', 'GitHub'))}</span></a>`
+        items.push(
+          `<a class="btn btn-primary btn-sm" href="${safeUrl(links.github)}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>${esc(t('ctaGithub', 'GitHub'))}</span></a>`
+        );
+      }
+      if (cvUrl) {
+        const cvLabel =
+          t('ctaCv', null) ||
+          t('ctaResume', null) ||
+          (state.lang === 'zh'
+            ? t('cvZh', '简历 · 中文 (PDF)')
+            : t('cvEn', 'Resume · EN (PDF)'));
+        items.push(
+          `<a class="btn btn-secondary btn-sm" href="${safeUrl(cvUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.fileText}<span>${esc(cvLabel)}</span></a>`
         );
       }
       if (pkuEmail) {
-        btns.push(
-          `<button type="button" class="btn btn-secondary" data-copy-email="${esc(pkuEmail)}">${ICONS.copy}<span>${esc(t('ctaCopyPku', 'PKU Mail'))}</span></button>`
+        items.push(
+          `<button type="button" class="btn btn-secondary btn-sm" data-copy-email="${esc(pkuEmail)}">${ICONS.copy}<span>${esc(t('ctaCopyPku', 'PKU Mail'))}</span></button>`
         );
       }
       if (gmailEmail) {
-        btns.push(
-          `<button type="button" class="btn btn-ghost" data-copy-email="${esc(gmailEmail)}">${ICONS.mail}<span>${esc(t('ctaCopyGmail', 'Gmail'))}</span></button>`
-        );
-      }
-      actionsEl.innerHTML = btns.join('');
-    }
-
-    const socialsEl = $('heroSocials');
-    if (socialsEl) {
-      const pills = [];
-      if (links.github) {
-        pills.push(
-          `<a class="social-pill" href="${safeUrl(links.github)}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>${esc(profile.handle || '@caseclose')}</span></a>`
+        items.push(
+          `<button type="button" class="btn btn-ghost btn-sm" data-copy-email="${esc(gmailEmail)}">${ICONS.mail}<span>${esc(t('ctaCopyGmail', 'Gmail'))}</span></button>`
         );
       }
       if (links.x) {
-        pills.push(
-          `<a class="social-pill" href="${safeUrl(links.x)}" target="_blank" rel="noopener noreferrer">${ICONS.x}<span>X / Twitter</span></a>`
+        items.push(
+          `<a class="social-pill" href="${safeUrl(links.x)}" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">${ICONS.x}<span>X</span></a>`
         );
       }
       if (links.zhihu) {
-        pills.push(
+        items.push(
           `<a class="social-pill" href="${safeUrl(links.zhihu)}" target="_blank" rel="noopener noreferrer">${ICONS.zhihu}<span>${state.lang === 'zh' ? '知乎' : 'Zhihu'}</span></a>`
         );
       }
-      const cvUrl = state.lang === 'zh' ? links.cvZh || links.cvEn : links.cvEn || links.cvZh;
-      if (cvUrl) {
-        pills.push(
-          `<a class="social-pill" href="${safeUrl(cvUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.fileText}<span>${esc(state.lang === 'zh' ? t('cvZh', '简历 · 中文 (PDF)') : t('cvEn', 'Resume · EN (PDF)'))}</span></a>`
-        );
-      }
-      socialsEl.innerHTML = pills.join('');
+      actionsEl.innerHTML = items.join('');
+    }
+
+    const cardRoleEl = $('profileCardRole');
+    if (cardRoleEl && profile.cardRole) {
+      cardRoleEl.textContent = pick(profile.cardRole, state.lang);
+    }
+
+    const cardMetaEl = $('profileCardMeta');
+    if (cardMetaEl && profile.cardMeta) {
+      cardMetaEl.textContent = pick(profile.cardMeta, state.lang);
+    }
+
+    const cardBadgesEl = $('profileCardBadges');
+    if (cardBadgesEl && Array.isArray(profile.cardBadges)) {
+      cardBadgesEl.innerHTML = profile.cardBadges
+        .map((b, idx) => {
+          const isObjWithLabel = b && typeof b === 'object' && b.label !== undefined;
+          const text = isObjWithLabel ? pick(b.label, state.lang) : pick(b, state.lang);
+          const isAccent = isObjWithLabel && b.tone ? b.tone === 'accent' : idx === 0;
+          return `<span class="badge${isAccent ? ' badge-accent' : ''}">${esc(text)}</span>`;
+        })
+        .join('');
+    }
+
+    const affilsEl = $('heroAffiliations');
+    if (affilsEl && Array.isArray(profile.quickAffiliations)) {
+      affilsEl.innerHTML = profile.quickAffiliations
+        .map((a) => {
+          const href = a.href || '#experience';
+          const ext = isExternalUrl(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+          const name = pick(a.name, state.lang);
+          const role = pick(a.role, state.lang);
+          const period = pick(a.period, state.lang);
+          const visual = isImagePath(a.logo)
+            ? `<img class="affil-logo" src="${safeUrl(a.logo)}" alt="" width="28" height="28" loading="lazy" decoding="async">`
+            : `<span class="affil-mono${a.tone === 'accent' ? ' accent' : ''}" aria-hidden="true">${esc(a.monogram || getInitials(name))}</span>`;
+
+          return `
+            <a class="affil-row" href="${safeUrl(href)}"${ext}>
+              ${visual}
+              <div class="affil-main">
+                <div class="affil-name">${esc(name)}</div>
+                <div class="affil-role">${esc(role)}</div>
+              </div>
+              ${period ? `<span class="affil-period">${esc(period)}</span>` : ''}
+            </a>
+          `;
+        })
+        .join('');
     }
 
     const metricsEl = $('heroMetrics');
     if (metricsEl && Array.isArray(data.metrics)) {
       metricsEl.innerHTML = data.metrics
         .map((m) => {
+          const href = m.href || '#research';
+          const ext = isExternalUrl(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
           const sub = pick(m.sub, state.lang);
           return `
-            <div class="metric-card">
+            <a class="metric-tile" href="${safeUrl(href)}"${ext}>
               <div class="metric-val">${esc(m.value)}</div>
               <div class="metric-label">${esc(pick(m.label, state.lang))}</div>
               ${sub ? `<div class="metric-sub">${esc(sub)}</div>` : ''}
-            </div>
+            </a>
           `;
         })
         .join('');
     }
   }
 
-  /* ==================== Render: Cognitive Loop ==================== */
+  /* ==================== Render: News & Milestones ==================== */
 
-  function renderCognitiveDetail(nodeKey) {
+  function renderNews() {
     const data = getData();
-    const loop = data && data.cognitiveLoop;
-    const detailEl = $('cogDetail');
-    const svgEl = $('cogSvg');
-    if (!loop) return;
+    const listEl = $('newsList');
+    const toggleBtn = $('newsToggleBtn');
+    const newsItems = data && Array.isArray(data.news) ? data.news : [];
+    if (!listEl) return;
 
-    const validKey = loop[nodeKey]
-      ? nodeKey
-      : loop.remember
-      ? 'remember'
-      : Object.keys(loop)[0];
-    if (!validKey) return;
-    state.activeCogNode = validKey;
+    const total = newsItems.length;
+    const visible = state.newsExpanded
+      ? newsItems
+      : newsItems.slice(0, NEWS_COLLAPSED_COUNT);
 
-    if (svgEl) {
-      svgEl.querySelectorAll('.cog-node[data-node]').forEach((el) => {
-        const isActive = el.getAttribute('data-node') === validKey;
-        el.classList.toggle('active', isActive);
-        el.setAttribute('aria-pressed', String(isActive));
-      });
+    listEl.innerHTML = visible
+      .map((item) => {
+        const toneClass =
+          item.tone === 'accent' ? ' accent' : item.tone === 'gold' ? ' gold' : '';
+        const rawSegments = item.segments || item.body;
+        const segs = Array.isArray(rawSegments)
+          ? rawSegments
+          : rawSegments && typeof rawSegments === 'object'
+          ? rawSegments[state.lang] || rawSegments.en || rawSegments.zh
+          : pick(item.text, state.lang);
+
+        return `
+          <li class="news-item">
+            <span class="news-date">${esc(pick(item.date, state.lang))}</span>
+            <span class="news-tag${toneClass}">${esc(pick(item.tag, state.lang))}</span>
+            <div class="news-text">${renderSegments(segs)}</div>
+          </li>
+        `;
+      })
+      .join('');
+
+    if (toggleBtn) {
+      if (total > NEWS_COLLAPSED_COUNT) {
+        const rawLabel = state.newsExpanded
+          ? t('newsShowLess', state.lang === 'zh' ? '收起部分动态' : 'Show fewer')
+          : t('newsShowMore', state.lang === 'zh' ? '展开全部动态' : 'Show all updates');
+        const label = rawLabel.replace(/\{(n|count)\}/g, String(total));
+        const hasGlyph = /[▾▴▼▲↓↑]/.test(label);
+        toggleBtn.hidden = false;
+        toggleBtn.setAttribute('aria-expanded', String(state.newsExpanded));
+        toggleBtn.innerHTML = hasGlyph
+          ? esc(label)
+          : `<span>${esc(label)}</span>${state.newsExpanded ? ICONS.chevronUp : ICONS.chevronDown}`;
+      } else {
+        toggleBtn.hidden = true;
+      }
     }
-
-    if (!detailEl) return;
-    const info = loop[validKey];
-    if (!info) return;
-
-    const chips = Array.isArray(info.chips) ? info.chips : [];
-    const href = info.href || '';
-    const external = isExternalUrl(href);
-    const exploreLabel = t('cogExplore', state.lang === 'zh' ? '查看相关内容 →' : 'Explore section →');
-
-    detailEl.innerHTML = `
-      <div class="cog-detail-kicker">${esc(pick(info.kicker, state.lang))}</div>
-      <h3 class="cog-detail-title">${esc(pick(info.title, state.lang))}</h3>
-      <p class="cog-detail-desc">${esc(pick(info.desc, state.lang))}</p>
-      ${
-        chips.length
-          ? `<div class="cog-detail-chips">${chips
-              .map((chip) => `<span class="tag">${esc(pick(chip, state.lang))}</span>`)
-              .join('')}</div>`
-          : ''
-      }
-      ${
-        href
-          ? `<a class="cog-detail-link" href="${safeUrl(href)}"${
-              external ? ' target="_blank" rel="noopener noreferrer"' : ''
-            }><span>${esc(exploreLabel)}</span>${hasArrowGlyph(exploreLabel) ? '' : ICONS.arrowRight}</a>`
-          : ''
-      }
-    `;
   }
 
-  function setupCognitiveLoop() {
-    const svgEl = $('cogSvg');
-    if (!svgEl) return;
+  function setupNewsToggle() {
+    const toggleBtn = $('newsToggleBtn');
+    if (!toggleBtn) return;
 
-    const nodes = svgEl.querySelectorAll('.cog-node[data-node]');
-    nodes.forEach((node) => {
-      if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '0');
-      if (!node.hasAttribute('role')) node.setAttribute('role', 'button');
-
-      node.addEventListener('click', () => {
-        const key = node.getAttribute('data-node');
-        if (key) renderCognitiveDetail(key);
-      });
-
-      node.addEventListener('mouseenter', () => {
-        const key = node.getAttribute('data-node');
-        if (key && key !== state.activeCogNode) {
-          renderCognitiveDetail(key);
-        }
-      });
-
-      node.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const key = node.getAttribute('data-node');
-          if (key) renderCognitiveDetail(key);
-        }
-      });
+    toggleBtn.addEventListener('click', () => {
+      state.newsExpanded = !state.newsExpanded;
+      renderNews();
     });
   }
 
-  /* ==================== Render: About (Exp / Edu / Honors) ==================== */
+  /* ==================== Render: Research Themes ==================== */
+
+  function renderResearchThemes() {
+    const data = getData();
+    const container = $('researchThemes');
+    if (!container || !data || !Array.isArray(data.researchThemes)) return;
+
+    container.innerHTML = data.researchThemes
+      .map((th) => {
+        const href = th.href || '#research';
+        const ext = isExternalUrl(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        const kicker = pick(th.kicker, state.lang);
+        const tags = Array.isArray(th.tags)
+          ? th.tags
+          : Array.isArray(th.chips)
+          ? th.chips
+          : [];
+
+        return `
+          <a class="theme-card" href="${safeUrl(href)}"${ext}>
+            ${kicker ? `<div class="theme-kicker">${esc(kicker)}</div>` : ''}
+            <h3 class="theme-title">${esc(pick(th.title, state.lang))}</h3>
+            <p class="theme-desc">${esc(pick(th.desc, state.lang))}</p>
+            ${
+              tags.length
+                ? `<div class="theme-tags">${tags
+                    .map((tg) => `<span class="tag">${esc(pick(tg, state.lang))}</span>`)
+                    .join('')}</div>`
+                : ''
+            }
+          </a>
+        `;
+      })
+      .join('');
+  }
+
+  /* ==================== Render: Experience / Edu / Honors / Leadership ==================== */
 
   function renderAbout() {
     const data = getData();
@@ -684,6 +811,72 @@
         })
         .join('');
     }
+
+    const leadershipEl = $('leadershipCard');
+    if (leadershipEl) {
+      const ld = data.leadership;
+      const items = Array.isArray(ld)
+        ? ld
+        : ld && Array.isArray(ld.items)
+        ? ld.items
+        : [];
+      if (items.length > 0) {
+        const titleText =
+          !Array.isArray(ld) && ld.title
+            ? pick(ld.title, state.lang)
+            : t(
+                'lblLeadership',
+                state.lang === 'zh' ? '学生工作与语言成绩' : 'Campus & Credentials'
+              );
+        const listHtml = items
+          .map((item) => {
+            if (!item) return '';
+            if (typeof item === 'string') return `<li>${esc(item)}</li>`;
+            if (Array.isArray(item)) return `<li>${renderSegments(item)}</li>`;
+            if (item.segments || item.body) {
+              const raw = item.segments || item.body;
+              const segs = Array.isArray(raw)
+                ? raw
+                : raw[state.lang] || raw.en || raw.zh;
+              return `<li>${renderSegments(segs)}</li>`;
+            }
+            if (item.en !== undefined || item.zh !== undefined) {
+              const val =
+                item[state.lang] !== undefined
+                  ? item[state.lang]
+                  : item.en !== undefined
+                  ? item.en
+                  : item.zh;
+              return `<li>${Array.isArray(val) ? renderSegments(val) : esc(val)}</li>`;
+            }
+            if (item.text !== undefined) {
+              const val =
+                typeof item.text === 'object' && !Array.isArray(item.text)
+                  ? item.text[state.lang] || item.text.en || item.text.zh
+                  : item.text;
+              return `<li>${Array.isArray(val) ? renderSegments(val) : esc(val)}</li>`;
+            }
+            const head = pick(item.title || item.role, state.lang);
+            const sub = pick(item.detail || item.org || item.desc, state.lang);
+            const period = pick(item.period || item.year, state.lang);
+            const parts = [];
+            if (head) parts.push(`<strong>${esc(head)}</strong>`);
+            if (sub) parts.push(esc(sub));
+            if (period) parts.push(`<span class="leadership-period">${esc(period)}</span>`);
+            return parts.length ? `<li>${parts.join(' · ')}</li>` : '';
+          })
+          .filter(Boolean)
+          .join('');
+
+        leadershipEl.hidden = false;
+        leadershipEl.innerHTML = `
+          <h3 class="leadership-title">${esc(titleText)}</h3>
+          <ul class="leadership-list">${listHtml}</ul>
+        `;
+      } else {
+        leadershipEl.hidden = true;
+      }
+    }
   }
 
   /* ==================== Render: Publications ==================== */
@@ -708,6 +901,9 @@
         const tags = Array.isArray(pub.tags) ? pub.tags : [];
         const links = Array.isArray(pub.links) ? pub.links : [];
         const starText = pub.repo || pub.stars != null ? getStarText(pub.repo, pub.stars) : '';
+        const authorsHtml = pub.authors
+          ? `<div class="pub-authors">${renderSegments(pub.authors)}</div>`
+          : '';
 
         return `
           <article class="pub-card${pub.featured ? ' featured' : ''}"${
@@ -727,6 +923,7 @@
               </div>
             </div>
             <h3 class="pub-title">${esc(pick(pub.title, state.lang))}</h3>
+            ${authorsHtml}
             <p class="pub-summary">${esc(pick(pub.summary, state.lang))}</p>
             ${
               metrics.length
@@ -1294,7 +1491,7 @@
     });
   }
 
-  /* ==================== Render: Toolkit ==================== */
+  /* ==================== Render: Toolkit (inside #activity) ==================== */
 
   function renderToolkit() {
     const data = getData();
@@ -1435,6 +1632,9 @@
     const weeks = Array.isArray(contrib.weeks) ? contrib.weeks : [];
     const monthsEl = $('heatmapMonths');
     if (monthsEl) {
+      if (weeks.length > 0) {
+        monthsEl.style.gridTemplateColumns = `repeat(${weeks.length}, var(--hm-size))`;
+      }
       const monthLabels = buildMonthLabelsPerWeek(weeks);
       monthsEl.innerHTML = monthLabels
         .map((label) => `<span class="hm-month">${esc(label)}</span>`)
@@ -1958,20 +2158,27 @@
     const navLinks = $('navLinks');
     if (!navLinks) return;
 
-    const linkMap = new Map();
     const linkList = [];
+    const seen = new Set();
     navLinks.querySelectorAll('a[href^="#"]').forEach((a) => {
       const id = (a.getAttribute('href') || '').slice(1).trim();
-      if (!id) return;
-      linkMap.set(id, a);
+      if (!id || seen.has(id)) return;
+      seen.add(id);
       linkList.push({ id, el: a });
     });
 
     if (linkList.length === 0) return;
 
-    const sections = Array.from(document.querySelectorAll('section[id]')).filter((sec) =>
-      linkMap.has(sec.id)
-    );
+    const sections = linkList
+      .map(({ id }) => $(id))
+      .filter((sec) => Boolean(sec))
+      .sort((a, b) => {
+        if (a === b) return 0;
+        const pos = a.compareDocumentPosition(b);
+        if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+        if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+        return 0;
+      });
     if (sections.length === 0) return;
 
     const setActiveNav = (activeId) => {
@@ -1987,7 +2194,7 @@
     };
 
     const pickActiveSection = () => {
-      if (window.scrollY < 100) {
+      if (window.scrollY < 40) {
         setActiveNav(null);
         return;
       }
@@ -1997,8 +2204,10 @@
         setActiveNav(sections[sections.length - 1].id);
         return;
       }
-      const threshold = 160;
-      let current = sections[0].id;
+      const headerEl = $('siteHeader');
+      const headerH = headerEl ? headerEl.offsetHeight || 66 : 66;
+      const threshold = headerH + 94;
+      let current = null;
       for (let i = 0; i < sections.length; i += 1) {
         if (sections[i].getBoundingClientRect().top <= threshold) {
           current = sections[i].id;
@@ -2010,6 +2219,9 @@
     pickActiveSection();
     window.addEventListener('scroll', pickActiveSection, { passive: true });
     window.addEventListener('resize', pickActiveSection, { passive: true });
+    window.addEventListener('hashchange', () => {
+      window.requestAnimationFrame(pickActiveSection);
+    });
   }
 
   function setupScrollReveal() {
@@ -2065,9 +2277,10 @@
 
   function renderAllDynamic() {
     renderHero();
-    renderCognitiveDetail(state.activeCogNode);
-    renderAbout();
+    renderNews();
+    renderResearchThemes();
     renderPublications();
+    renderAbout();
     renderOpensource();
     renderProjects();
     renderToolkit();
@@ -2101,7 +2314,7 @@
 
     applyTheme(state.theme, false);
     setupHeaderControls();
-    setupCognitiveLoop();
+    setupNewsToggle();
     setupOpensourceInteractions();
     setupProjectFilters();
     setupHeatmapInteractions();
