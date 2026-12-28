@@ -543,28 +543,6 @@
       actionsEl.innerHTML = items.join('');
     }
 
-    const cardRoleEl = $('profileCardRole');
-    if (cardRoleEl && profile.cardRole) {
-      cardRoleEl.textContent = pick(profile.cardRole, state.lang);
-    }
-
-    const cardMetaEl = $('profileCardMeta');
-    if (cardMetaEl && profile.cardMeta) {
-      cardMetaEl.textContent = pick(profile.cardMeta, state.lang);
-    }
-
-    const cardBadgesEl = $('profileCardBadges');
-    if (cardBadgesEl && Array.isArray(profile.cardBadges)) {
-      cardBadgesEl.innerHTML = profile.cardBadges
-        .map((b, idx) => {
-          const isObjWithLabel = b && typeof b === 'object' && b.label !== undefined;
-          const text = isObjWithLabel ? pick(b.label, state.lang) : pick(b, state.lang);
-          const isAccent = isObjWithLabel && b.tone ? b.tone === 'accent' : idx === 0;
-          return `<span class="badge${isAccent ? ' badge-accent' : ''}">${esc(text)}</span>`;
-        })
-        .join('');
-    }
-
     const affilsEl = $('heroAffiliations');
     if (affilsEl && Array.isArray(profile.quickAffiliations)) {
       affilsEl.innerHTML = profile.quickAffiliations

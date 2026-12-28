@@ -196,7 +196,7 @@ window.SITE_DATA = {
     {
       value: '20',
       label: { en: 'Merged OSS PRs', zh: '上游已合入 PR' },
-      sub: { en: 'Open Skydive 17 · OpenCode 2 · MLNLP 1', zh: 'Open Skydive 17 · OpenCode 2 · MLNLP 1' },
+      sub: { en: 'Skydive 17 · OpenCode 2 · +1', zh: 'Skydive 17 · OpenCode 2 · +1' },
       href: '#opensource',
     },
     {
