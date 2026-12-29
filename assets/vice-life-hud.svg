@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="16 16 480 480">
+  <defs>
+    <linearGradient id="vlh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e0821"/>
+      <stop offset="55%" stop-color="#1a0e3d"/>
+      <stop offset="100%" stop-color="#090516"/>
+    </linearGradient>
+    <radialGradient id="vlh-cyan" cx="24%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vlh-pink" cx="78%" cy="76%" r="52%">
+      <stop offset="0%" stop-color="#ff2e93" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ff2e93" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vlh-neon" x1="18%" y1="18%" x2="82%" y2="82%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#ff2e93"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#vlh-bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#vlh-cyan)"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#vlh-pink)"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="none" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="10"/>
+  <circle cx="256" cy="256" r="146" fill="none" stroke="#a6e0ff" stroke-opacity="0.20" stroke-width="32"/>
+  <circle cx="256" cy="256" r="146" fill="none" stroke="url(#vlh-neon)" stroke-width="38" stroke-linecap="round"
+          stroke-dasharray="917.35" stroke-dashoffset="238.5" transform="rotate(-90 256 256)"/>
+  <path d="M179 191 H218 L256 273 L294 191 H333 L269 322 H243 Z" fill="url(#vlh-neon)"/>
+</svg>

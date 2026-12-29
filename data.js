@@ -211,6 +211,27 @@ window.SITE_DATA = {
     {
       date: '2026.12',
       tag: { en: 'Open Source', zh: '开源' },
+      tone: 'accent',
+      body: {
+        en: [
+          { t: 'Open-sourced ' },
+          { a: 'VICE LIFE HUD', href: 'https://caseclose.github.io/vice-life-hud/' },
+          { t: ' — a local-first, Git-backed, AI-native Life OS & 5-theme gamified HUD with a native macOS menu bar app, dual-repo finance privacy, and 49-station VICE FM (' },
+          { a: 'Live Sandbox', href: 'https://caseclose.github.io/vice-life-hud/demo/' },
+          { t: ').' },
+        ],
+        zh: [
+          { t: '开源发布 ' },
+          { a: 'VICE LIFE HUD', href: 'https://caseclose.github.io/vice-life-hud/?lang=zh' },
+          { t: ' —— 本地优先、Git 驱动的 AI 原生人生操作系统与 5 主题游戏化实时 HUD，内置原生 macOS 状态栏伴侣、双仓财务隔离与 49 台 VICE FM（' },
+          { a: '在线沙盒', href: 'https://caseclose.github.io/vice-life-hud/demo/?lang=zh' },
+          { t: '）。' },
+        ],
+      },
+    },
+    {
+      date: '2026.12',
+      tag: { en: 'Open Source', zh: '开源' },
       tone: 'gold',
       body: {
         en: [
@@ -889,6 +910,40 @@ window.SITE_DATA = {
     },
   },
 
+  spotlightLifeOs: {
+    id: 'vice-life-hud',
+    name: 'VICE LIFE HUD',
+    icon: './assets/vice-life-hud.svg',
+    repo: 'caseclose/vice-life-hud',
+    stars: 1,
+    version: 'Web · macOS · PWA',
+    kicker: {
+      en: 'FEATURED · AI-NATIVE LIFE OS & GAMIFIED HUD',
+      zh: '代表作 · AI 原生人生操作系统与实时 HUD',
+    },
+    tagline: {
+      en: 'Local-first, Git-backed real-time Life OS & gamified HUD — journals, vitals, finances, macOS menu bar & 49-station radio.',
+      zh: '本地优先、Git 驱动的 AI 原生人生操作系统：纯文本日记、行为事件流、双仓财务隔离、原生 macOS 状态栏与 49 台伴学电台。',
+    },
+    summary: {
+      en: 'Turns plain Markdown journals, append-only behavioral JSONL streams, and a physically isolated private finance ledger into a live 5-theme command center (Vice Neon, Tokyo Editorial, Deep Focus, Brutal Swiss, Daylight Clean). Ships with a native Swift macOS menu bar companion app, Cloudflare Pages / Vercel private-auth PWA sync, zero-lock-in Git storage, and a 49-station VICE FM companion radio.',
+      zh: '把纯文本 Markdown 日记、追加式行为事件流（JSONL）与物理隔离的私有财务仓，实时聚合为 5 套主题的游戏化生命看板（迈阿密霓虹、东京编辑部、极客深潜、瑞士粗野、日光极简）。自带纯原生 Swift macOS 顶部状态栏伴侣、Cloudflare Pages / Vercel 私有鉴权 PWA 与 49 台 VICE FM 伴学电台，数据 100% 留在自己的 Git 仓库中。',
+    },
+    pills: [
+      { en: '5 Themes + EN/ZH', zh: '5 套主题 · 中英双语' },
+      { en: 'Native Swift Menu Bar', zh: '原生 Swift 状态栏 App' },
+      { en: 'Dual-Repo Finance Privacy', zh: '双仓物理财务隔离' },
+      { en: '49-Station VICE FM', zh: '49 台 VICE FM 电台' },
+    ],
+    links: {
+      page: 'https://caseclose.github.io/vice-life-hud/?lang=zh',
+      pageEn: 'https://caseclose.github.io/vice-life-hud/',
+      demo: 'https://caseclose.github.io/vice-life-hud/demo/?lang=zh',
+      demoEn: 'https://caseclose.github.io/vice-life-hud/demo/',
+      repo: 'https://github.com/caseclose/vice-life-hud',
+    },
+  },
+
   skillHub: {
     repo: 'caseclose/my-skill-hub',
     url: 'https://github.com/caseclose/my-skill-hub',
@@ -1244,13 +1299,14 @@ window.SITE_DATA = {
       viewRepo: 'Repository ↗',
       kickerProjects: '05 / FEATURED CREATIONS',
       titleProjects: 'Plugins, Skills & Everyday Tools',
-      subProjects: 'From DeepSeek Harness runtime supervisors and cross-agent skills to native macOS utilities.',
+      subProjects: 'From DeepSeek Harness runtime supervisors and AI-native Life OS to cross-agent skills and native macOS utilities.',
       filterAll: 'All',
       filterAgent: 'Agent & Harness',
       filterSkills: 'Agent Skills',
       filterDesktop: 'Desktop Apps',
       filterWeb: 'Web & Data',
       btnLive: 'Live Page ↗',
+      btnSandbox: 'Live Sandbox ↗',
       btnRepo: 'GitHub ↗',
       btnNpm: 'npm ↗',
       btnDownload: 'macOS Release ↗',
@@ -1316,13 +1372,14 @@ window.SITE_DATA = {
       viewRepo: '查看仓库 ↗',
       kickerProjects: '05 / 开源作品与工具',
       titleProjects: '插件、Agent Skills 与独立应用',
-      subProjects: '涵盖 DeepSeek Harness 行为监工插件、跨框架 Agent 技能库及原生 macOS/Windows 工具。',
+      subProjects: '涵盖 DeepSeek Harness 行为监工插件、AI 原生人生看板、跨框架 Agent 技能库及原生 macOS/Windows 工具。',
       filterAll: '全部',
       filterAgent: 'Agent 与插件',
       filterSkills: 'Agent 技能',
       filterDesktop: '桌面客户端',
       filterWeb: 'Web 与看板',
       btnLive: '在线体验 ↗',
+      btnSandbox: '在线沙盒 ↗',
       btnRepo: '源码仓库 ↗',
       btnNpm: 'npm ↗',
       btnDownload: 'macOS 下载 ↗',

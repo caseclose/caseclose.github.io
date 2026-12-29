@@ -3,13 +3,14 @@
 
   const LANG_STORAGE_KEY = 'caseclose-lang';
   const THEME_STORAGE_KEY = 'caseclose-theme';
-  const STAR_CACHE_KEY = 'caseclose-live-stars-v2';
+  const STAR_CACHE_KEY = 'caseclose-live-stars-v3';
   const STAR_CACHE_TTL_MS = 10 * 60 * 1000;
   const NEWS_COLLAPSED_COUNT = 4;
 
   const LIVE_REPOS = [
     'caseclose/cma-harness',
     'caseclose/dsh-whip-supervisor',
+    'caseclose/vice-life-hud',
     'caseclose/work-encourager-open',
     'Valen-Team/open-skydive',
     'anomalyco/opencode',
@@ -1124,6 +1125,7 @@
     const data = getData() || {};
     const projects = Array.isArray(data.projects) ? data.projects : [];
     const hasSpotlight = Boolean(data.spotlightPlugin);
+    const hasLifeOs = Boolean(data.spotlightLifeOs);
     const skillHubCount = data.skillHub
       ? Array.isArray(data.skillHub.items) && data.skillHub.items.length > 0
         ? data.skillHub.items.length
@@ -1135,8 +1137,8 @@
     const agent = countCat('agent') + (hasSpotlight ? 1 : 0);
     const skills = countCat('skills') + skillHubCount;
     const desktop = countCat('desktop');
-    const web = countCat('web');
-    const all = projects.length + (hasSpotlight ? 1 : 0) + skillHubCount;
+    const web = countCat('web') + (hasLifeOs ? 1 : 0);
+    const all = projects.length + (hasSpotlight ? 1 : 0) + (hasLifeOs ? 1 : 0) + skillHubCount;
 
     return { all, agent, skills, desktop, web };
   }
@@ -1176,9 +1178,12 @@
     const links = sp.links || {};
     const pageUrl =
       state.lang === 'en' ? links.pageEn || links.page : links.page || links.pageEn;
+    const demoUrl =
+      state.lang === 'en' ? links.demoEn || links.demo : links.demo || links.demoEn;
     const pills = Array.isArray(sp.pills) ? sp.pills : [];
     const starText = getStarText(sp.repo, sp.stars);
     const liveLabel = t('btnLive', state.lang === 'zh' ? '在线体验 ↗' : 'Live Page ↗');
+    const sandboxLabel = t('btnSandbox', state.lang === 'zh' ? '在线沙盒 ↗' : 'Live Sandbox ↗');
     const repoLabel = t('btnRepo', state.lang === 'zh' ? '源码仓库 ↗' : 'GitHub ↗');
     const npmLabel = t('btnNpm', 'npm ↗');
 
@@ -1232,8 +1237,17 @@
               : ''
           }
           ${
-            links.repo
+            demoUrl
               ? `<a class="btn btn-sm btn-secondary" href="${safeUrl(
+                  demoUrl
+                )}" target="_blank" rel="noopener noreferrer">${
+                  hasArrowGlyph(sandboxLabel) ? '' : ICONS.external
+                }<span>${esc(sandboxLabel)}</span></a>`
+              : ''
+          }
+          ${
+            links.repo
+              ? `<a class="btn btn-sm ${demoUrl ? 'btn-ghost' : 'btn-secondary'}" href="${safeUrl(
                   links.repo
                 )}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>${esc(
                   repoLabel
@@ -1351,6 +1365,9 @@
       const blocks = [];
       if ((filter === 'all' || filter === 'agent') && data.spotlightPlugin) {
         blocks.push(renderSpotlightPluginHtml(data.spotlightPlugin));
+      }
+      if ((filter === 'all' || filter === 'web') && data.spotlightLifeOs) {
+        blocks.push(renderSpotlightPluginHtml(data.spotlightLifeOs));
       }
       if ((filter === 'all' || filter === 'skills') && data.skillHub) {
         blocks.push(renderSkillHubHtml(data.skillHub));
