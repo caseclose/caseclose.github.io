@@ -4,8 +4,13 @@
   const LANG_STORAGE_KEY = 'caseclose-lang';
   const THEME_STORAGE_KEY = 'caseclose-theme';
   const STAR_CACHE_KEY = 'caseclose-live-stars-v3';
+  const NPM_CACHE_KEY = 'caseclose-live-npm-v1';
   const STAR_CACHE_TTL_MS = 10 * 60 * 1000;
   const NEWS_COLLAPSED_COUNT = 4;
+
+  const LIVE_NPM_PACKAGES = [
+    { name: 'dsh-whip-supervisor', since: '2026-12-16', minDownloads: 1800 },
+  ];
 
   const LIVE_REPOS = [
     'caseclose/cma-harness',
@@ -61,6 +66,7 @@
     projectFilter: 'all',
     openPrDrawers: new Set(),
     liveStars: Object.create(null),
+    liveNpm: Object.create(null),
     toastTimer: null,
     cvMenuOpen: false,
     cvMenuUsesHidden: false,
@@ -578,9 +584,15 @@
           const href = m.href || '#research';
           const ext = isExternalUrl(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
           const sub = pick(m.sub, state.lang);
+          const npmInfo = m.npmPackage ? state.liveNpm[m.npmPackage] : null;
+          const valText =
+            npmInfo && npmInfo.downloadsLabel ? npmInfo.downloadsLabel : m.value;
+          const npmAttr = m.npmPackage
+            ? ` data-live-npm-downloads="${esc(m.npmPackage)}"`
+            : '';
           return `
             <a class="metric-tile" href="${safeUrl(href)}"${ext}>
-              <div class="metric-val">${esc(m.value)}</div>
+              <div class="metric-val"${npmAttr}>${esc(valText)}</div>
               <div class="metric-label">${esc(pick(m.label, state.lang))}</div>
               ${sub ? `<div class="metric-sub">${esc(sub)}</div>` : ''}
             </a>
@@ -1191,6 +1203,11 @@
       ? `<div class="spotlight-icon"><img src="${safeUrl(sp.icon)}" alt="${esc(sp.name)}" loading="lazy" decoding="async"></div>`
       : `<div class="spotlight-icon" aria-hidden="true">${esc(sp.icon || getInitials(sp.name))}</div>`;
 
+    const npmInfo = sp.npmPackage ? state.liveNpm[sp.npmPackage] : null;
+    const versionText = npmInfo && npmInfo.version ? npmInfo.version : sp.version;
+    const downloadsText =
+      npmInfo && npmInfo.downloadsLabel ? npmInfo.downloadsLabel : sp.downloads;
+
     return `
       <article class="spotlight-card"${sp.id ? ` id="proj-${esc(sp.id)}"` : ''}>
         <div class="spotlight-head">
@@ -1202,10 +1219,18 @@
             </div>
           </div>
           <div class="oss-badges">
-            ${sp.version ? `<span class="badge badge-accent">${esc(sp.version)}</span>` : ''}
             ${
-              sp.downloads
-                ? `<span class="badge badge-gold">${ICONS.download}<span>${esc(sp.downloads)}</span></span>`
+              versionText
+                ? `<span class="badge badge-accent"${
+                    sp.npmPackage ? ` data-live-npm-version="${esc(sp.npmPackage)}"` : ''
+                  }>${esc(versionText)}</span>`
+                : ''
+            }
+            ${
+              downloadsText
+                ? `<span class="badge badge-gold">${ICONS.download}<span${
+                    sp.npmPackage ? ` data-live-npm-downloads="${esc(sp.npmPackage)}"` : ''
+                  }>${esc(downloadsText)}</span></span>`
                 : ''
             }
             ${
@@ -1222,7 +1247,18 @@
         ${
           pills.length
             ? `<div class="spotlight-pills">${pills
-                .map((p) => `<span class="tag">${esc(pick(p, state.lang))}</span>`)
+                .map((p) => {
+                  const isDlPill = Boolean(p && typeof p === 'object' && p.npmDownloadsPill && sp.npmPackage);
+                  const pillText =
+                    isDlPill && downloadsText
+                      ? state.lang === 'zh'
+                        ? `${downloadsText} 累计下载`
+                        : `${downloadsText} downloads`
+                      : pick(p, state.lang);
+                  return `<span class="tag"${
+                    isDlPill ? ` data-live-npm-downloads-pill="${esc(sp.npmPackage)}"` : ''
+                  }>${esc(pillText)}</span>`;
+                })
                 .join('')}</div>`
             : ''
         }
@@ -2054,17 +2090,184 @@
     applyLiveStarsToDom();
   }
 
+  function formatDownloadsPlus(count) {
+    if (typeof count !== 'number' || !Number.isFinite(count) || count < 0) return '';
+    if (count >= 10000) {
+      return `${Math.floor(count / 1000)}k+`;
+    }
+    if (count >= 1000) {
+      return `${(Math.floor(count / 100) / 10).toFixed(1)}k+`;
+    }
+    return count.toLocaleString('en-US');
+  }
+
+  function formatIsoDateUtc(date) {
+    return date.toISOString().slice(0, 10);
+  }
+
+  function applyLiveNpmToDom() {
+    document.querySelectorAll('[data-live-npm-version]').forEach((el) => {
+      const pkg = el.getAttribute('data-live-npm-version');
+      const info = pkg ? state.liveNpm[pkg] : null;
+      if (info && info.version) {
+        el.textContent = info.version;
+      }
+    });
+
+    document.querySelectorAll('[data-live-npm-downloads]').forEach((el) => {
+      const pkg = el.getAttribute('data-live-npm-downloads');
+      const info = pkg ? state.liveNpm[pkg] : null;
+      if (info && info.downloadsLabel) {
+        el.textContent = info.downloadsLabel;
+      }
+    });
+
+    document.querySelectorAll('[data-live-npm-downloads-pill]').forEach((el) => {
+      const pkg = el.getAttribute('data-live-npm-downloads-pill');
+      const info = pkg ? state.liveNpm[pkg] : null;
+      if (info && info.downloadsLabel) {
+        el.textContent =
+          state.lang === 'zh'
+            ? `${info.downloadsLabel} 累计下载`
+            : `${info.downloadsLabel} downloads`;
+      }
+    });
+  }
+
+  async function fetchJsonWithTimeout(url, timeoutMs) {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller
+      ? window.setTimeout(() => controller.abort(), timeoutMs || 6000)
+      : null;
+    try {
+      const res = await window.fetch(url, {
+        headers: { Accept: 'application/json' },
+        signal: controller ? controller.signal : undefined,
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (_) {
+      return null;
+    } finally {
+      if (timer) window.clearTimeout(timer);
+    }
+  }
+
+  async function fetchNpmPackageStats(spec) {
+    const pkgEncoded = encodeURIComponent(spec.name);
+    const metaPromise = fetchJsonWithTimeout(
+      `https://registry.npmjs.org/${pkgEncoded}/latest`,
+      6000
+    );
+
+    const startDate = new Date(`${spec.since || '2026-12-16'}T00:00:00Z`);
+    const endDate = new Date();
+    const windows = [];
+    let cursor = new Date(startDate.getTime());
+    const STEP_DAYS = 500;
+    while (cursor <= endDate) {
+      const next = new Date(cursor.getTime() + STEP_DAYS * 86400000);
+      const winEnd = next < endDate ? next : endDate;
+      windows.push([formatIsoDateUtc(cursor), formatIsoDateUtc(winEnd)]);
+      cursor = new Date(winEnd.getTime() + 86400000);
+    }
+
+    const dlPromise = Promise.all(
+      windows.map(([s, e]) =>
+        fetchJsonWithTimeout(
+          `https://api.npmjs.org/downloads/point/${s}:${e}/${pkgEncoded}`,
+          6000
+        )
+      )
+    );
+
+    const [meta, dlParts] = await Promise.all([metaPromise, dlPromise]);
+    const result = {};
+
+    if (meta && typeof meta.version === 'string' && meta.version.trim()) {
+      const clean = meta.version.trim();
+      result.version = clean.startsWith('v') ? clean : `v${clean}`;
+    }
+
+    if (
+      Array.isArray(dlParts) &&
+      dlParts.length > 0 &&
+      dlParts.every((p) => p && typeof p.downloads === 'number' && Number.isFinite(p.downloads))
+    ) {
+      const total = dlParts.reduce((acc, p) => acc + p.downloads, 0);
+      if (total >= (spec.minDownloads || 0)) {
+        result.downloads = total;
+        result.downloadsLabel = formatDownloadsPlus(total);
+      }
+    }
+
+    return result.version || result.downloadsLabel ? result : null;
+  }
+
+  async function refreshLiveNpm() {
+    if (typeof window.fetch !== 'function' || !LIVE_NPM_PACKAGES.length) return;
+
+    const cachedRaw = safeStorageGet(window.sessionStorage, NPM_CACHE_KEY);
+    if (cachedRaw) {
+      try {
+        const parsed = JSON.parse(cachedRaw);
+        if (
+          parsed &&
+          typeof parsed.ts === 'number' &&
+          Date.now() - parsed.ts < STAR_CACHE_TTL_MS &&
+          parsed.packages &&
+          typeof parsed.packages === 'object'
+        ) {
+          Object.keys(parsed.packages).forEach((k) => {
+            if (parsed.packages[k] && typeof parsed.packages[k] === 'object') {
+              state.liveNpm[k] = parsed.packages[k];
+            }
+          });
+          applyLiveNpmToDom();
+          return;
+        }
+      } catch (_) {
+        // Ignore corrupted cache
+      }
+    }
+
+    const settled = await Promise.allSettled(
+      LIVE_NPM_PACKAGES.map(async (spec) => {
+        const stats = await fetchNpmPackageStats(spec);
+        return { name: spec.name, stats };
+      })
+    );
+
+    const fresh = Object.create(null);
+    settled.forEach((entry) => {
+      if (entry.status !== 'fulfilled' || !entry.value || !entry.value.stats) return;
+      state.liveNpm[entry.value.name] = entry.value.stats;
+      fresh[entry.value.name] = entry.value.stats;
+    });
+
+    if (Object.keys(fresh).length > 0) {
+      safeStorageSet(
+        window.sessionStorage,
+        NPM_CACHE_KEY,
+        JSON.stringify({ ts: Date.now(), packages: fresh })
+      );
+      applyLiveNpmToDom();
+    }
+  }
+
   function scheduleLiveStars() {
     if (typeof window.requestIdleCallback === 'function') {
       window.requestIdleCallback(
         () => {
           refreshLiveStars();
+          refreshLiveNpm();
         },
         { timeout: 1500 }
       );
     } else {
       window.setTimeout(() => {
         refreshLiveStars();
+        refreshLiveNpm();
       }, 300);
     }
   }
