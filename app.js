@@ -9,7 +9,7 @@
   const NEWS_COLLAPSED_COUNT = 4;
 
   const LIVE_NPM_PACKAGES = [
-    { name: 'dsh-whip-supervisor', since: '2026-12-16', minDownloads: 1800 },
+    { name: 'dsh-whip-supervisor', since: '2026-12-16', minDownloads: 2100 },
   ];
 
   const LIVE_REPOS = [
